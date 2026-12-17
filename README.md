@@ -8,6 +8,7 @@
 
 - 工作台集中显示文章、Git 未提交更改、待推送提交、最近提交与同步结果。
 - 新建文章：标题、目录名、分类、日期、简介、标签、草稿标记、Markdown 正文和可选封面。
+- 文章列表下载已保存的完整 Markdown；编辑页下载当前内容（含未保存修改及 frontmatter），保留文件扩展名，不含图片文件，不改变 Git 状态。
 - 编辑 Markdown，浏览本地封面缩略图、替换封面，提供 16:9 和 2:1 预览。
 - Firefly 风格的轻量 Markdown 预览、修改前后对比、Git Diff。
 - 按文件检查更改、撤销、提交和推送，真实写入操作需确认。
@@ -118,6 +119,7 @@ Markdown / MDX 最大 2 MiB，封面 PNG/JPEG/WebP/GIF/AVIF 最大 8 MiB。仅�
 ```bash
 python3 -m unittest discover -s tests -v
 node --check app/web/app.js
+node tests/test_download.js
 ```
 
 本项目使用 Python 标准库、原生 HTML / CSS / JavaScript 和 Git。MIT License。
