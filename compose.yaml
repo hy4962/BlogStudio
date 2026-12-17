@@ -1,0 +1,25 @@
+services:
+  blogstudio:
+    image: python:3.12-bookworm
+    restart: unless-stopped
+    command: ["python", "-B", "/app/start.py"]
+    environment:
+      BLOG_PUBLIC_ORIGIN: ${BLOG_PUBLIC_ORIGIN:?Set your HTTPS origin in .env}
+      BLOG_RUN_UID: ${BLOG_RUN_UID:-1000}
+      BLOG_RUN_GID: ${BLOG_RUN_GID:-1000}
+      TZ: ${TZ:-Asia/Shanghai}
+    ports:
+      - "${BLOG_BIND_ADDRESS:-127.0.0.1}:${BLOG_PORT:-18779}:18779"
+    volumes:
+      - ./app:/app:ro
+      - ./data/repository:/repo:rw
+      - ./data/ssh:/ssh:ro
+      - ./data/secrets:/secrets:rw
+      - ./data/temp:/temp:rw
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18779/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

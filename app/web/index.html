@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BlogStudio · 博客工作台</title><meta name="description" content="FNOS Astro / Firefly 内容仓库管理"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><span class="brand-icon">B</span><div><strong>BlogStudio</strong><small>博客工作台</small></div></div>
+ <div class="repo-card"><span class="repo-icon">⌂</span><div><strong>FNOS 内容仓库</strong><small id="sideConnection">正在连接 FNOS</small></div></div>
+ <div class="nav-label">工作区</div>
+ <nav id="nav"><button class="nav active" data-view="home"><span>◫</span> 工作台</button><button class="nav" data-view="articles"><span>▤</span> 文章管理 <b id="navCount"></b></button><button class="nav" data-view="changes"><span>⑂</span> Git 更改 <b id="navChanges" class="count"></b></button><button class="nav" data-view="publish"><span>⇧</span> 发布中心</button><button class="nav" data-view="settings"><span>⚙</span> 仓库连接</button></nav>
+ <div class="sidebar-bottom"><div class="mini-label">内容分仓</div><div class="stack"><span class="dot good"></span> Astro / Firefly</div><div class="stack"><span class="dot muted"></span> 主题仓库未接入</div><div class="aside-note">独立于 个人电脑<br>只需 FNOS 在线</div></div>
+</aside>
+<div class="main">
+<header class="topbar"><div class="crumb"><button class="mobile-menu" id="mobileMenu">☰</button><span>博客</span><span class="slash">/</span><strong id="breadcrumb">工作台</strong></div><div class="top-actions"><span class="status-pill" id="topStatus"><i class="dot amber"></i>正在连接</span><button id="refresh" class="btn secondary">⟳ 刷新</button><button class="btn primary" data-go="settings">连接信息</button><button id="changePassword" class="btn secondary" type="button">修改密码</button><form method="post" action="/logout"><button class="btn secondary" type="submit">退出登录</button></form></div></header>
+<main id="main"></main>
+<footer class="footer">BlogStudio的内容工作台 <span>Astro · Firefly · Markdown · Git</span></footer>
+</div></div>
+<dialog id="confirm"><div class="dialog-head"><span class="alert-icon">!</span><button class="icon-btn" id="cancelX" aria-label="关闭">×</button></div><h2 id="confirmTitle"></h2><p id="confirmDesc"></p><div class="confirm-details" id="confirmDetails"></div><label class="check"><input type="checkbox" id="confirmCheck"> 我已检查操作范围，确认执行</label><div class="dialog-actions"><button class="btn secondary" id="cancelConfirm">取消</button><button class="btn primary" id="executeConfirm" disabled>确认执行</button></div></dialog>
+<dialog id="passwordDialog" class="password-dialog">
+<div class="dialog-head"><h2>修改管理员密码</h2><button class="icon-btn" id="passwordClose" type="button" aria-label="关闭">×</button></div>
+<p class="mutetext">修改成功后，所有已登录会话将失效，请使用新密码重新登录。不会影响博客内容。</p>
+<form id="passwordForm" method="post" action="/api/password/change" autocomplete="on">
+<div class="field"><label for="currentPassword">原密码</label><input id="currentPassword" type="password" autocomplete="current-password" required maxlength="256" class="input"></div>
+<div class="field"><label for="newPassword">新密码（至少 8 个字符）</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="256" required class="input"><small>建议使用独立、难以猜测的密码；首尾不要有空格。</small></div>
+<div class="field"><label for="confirmPassword">再次输入新密码</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="256" required class="input"></div>
+<div id="passwordError" class="login-error" role="alert" hidden></div>
+<label class="check"><input id="passwordConfirm" type="checkbox" required> 我确认修改密码，并注销所有旧会话</label>
+<div class="dialog-actions"><button type="button" class="btn secondary" id="passwordCancel">取消</button><button type="submit" class="btn primary" id="passwordSubmit">确认修改</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
