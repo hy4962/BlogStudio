@@ -4,6 +4,34 @@
 
 不需要运行 Node.js 构建服务，不需要 ChatGPT、第三方 AI API 或外部数据库。前端和 Python API 在同一个 Docker 容器中运行。
 
+## 界面截图
+
+以下截图来自实际运行的 BlogStudio 开源版本，使用独立 Git 示例仓库和已公开的博客文章；未接入正式仓库，也未包含真实管理凭据。
+
+### 工作台
+
+![工作台：查看文章数量、待处理更改、Git 状态与发布流程](docs/screenshots/dashboard.webp)
+
+### 文章管理
+
+![文章管理：真实封面、分类、搜索、编辑与 Markdown 下载](docs/screenshots/articles.webp)
+
+### 新建文章
+
+![新建文章：填写元数据、Markdown 正文、封面及实时预览](docs/screenshots/new-article.webp)
+
+### Markdown 编辑
+
+![Markdown 编辑器：正文编辑、封面替换与内容预览](docs/screenshots/editor.webp)
+
+### Git 更改
+
+![Git 更改：按文件检查真实 Diff](docs/screenshots/git-diff.webp)
+
+### 发布中心
+
+![发布中心：提交、推送、拉取与定时同步](docs/screenshots/publish.webp)
+
 ## 功能
 
 - 工作台集中显示文章、Git 未提交更改、待推送提交、最近提交与同步结果。
